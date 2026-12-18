@@ -8,8 +8,9 @@ F4 = ['inst_net_20d_cs_rank', 'trust_net_20d_cs_rank', 'margin_chg_20d_cs_rank',
 
 class Panel: pass
 
-def load():
-    p = Panel(); px = pd.read_parquet(os.path.join(CACHE, 'px.parquet')); assert px.date.max() < 20240101
+def load(cache=CACHE, max_date=20240101):
+    """預設只讀驗證期 cache；holdout_run.py 才會傳 holdout cache 與較晚的 max_date。"""
+    p = Panel(); px = pd.read_parquet(os.path.join(cache, 'px.parquet')); assert px.date.max() < max_date
     w = lambda c: px.pivot(index='date', columns='code', values=c)
     p.close, p.open, p.vol, p.mcap, p.mkt = w('close'), w('open'), w('vol_k'), w('mcap'), w('mkt')
     p.days, p.codes = p.close.index, p.close.columns
@@ -36,7 +37,7 @@ def load():
     p.ret20, p.ret60 = cf.pct_change(20), cf.pct_change(60)
     # 籌碼
     def ch(n, c):
-        d = pd.read_parquet(os.path.join(CACHE, n + '.parquet')).rename(columns={'代碼': 'code', '日期': 'date'}); assert d.date.max() < 20240101
+        d = pd.read_parquet(os.path.join(cache, n + '.parquet')).rename(columns={'代碼': 'code', '日期': 'date'}); assert d.date.max() < max_date
         return d.pivot(index='date', columns='code', values=c).reindex(index=p.days, columns=p.codes)
     listed = p.mkt.isin(['TSE'])                                     # 上市但 T86 沒列 = 當日無法人買賣 → 0；其餘保留缺值
     v20 = p.vol.fillna(0).rolling(20).sum() * 1000
@@ -119,11 +120,12 @@ def stats(b):
         o.update(trades=len(n), win=(n > 0).mean(), payoff=n[n > 0].mean() / -n[n <= 0].mean(), avg=n.mean(), hold=h.mean())
     return o
 
-def passive(p, start=20190101):
+def passive(p, start=20190101, end=None):
     """每季初重設為等權 300 檔；下市者當季剩餘期間留現金。"""
     D = p.days.values; a = np.searchsorted(D, start); R = p.cf.pct_change(fill_method=None).fillna(0).values; U = p.uni.values
     w = np.zeros(len(p.codes)); e, pr, rets, T, Cc = 1., 1., [], 0., 0.
-    for d in range(a, len(D)):
+    b_ = len(D) if end is None else np.searchsorted(D, end, 'right')
+    for d in range(a, b_):
         g = (w * R[d]).sum(); w = w * (1 + R[d]); c = 0
         tot = 1 + g; w /= tot
         if D[d] in p.qstart or d == a:

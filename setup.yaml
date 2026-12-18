@@ -1,0 +1,57 @@
+# ML4T 期末專題實驗設定（依《ML4T Final Report Guide》第 2 節 Setup & protocol）
+# 這份檔案是 holdout 前的「事前登記」。holdout_run.py 只讀這裡的設定，執行一次後不得再改。
+version: 2026-12-18
+
+universe:
+  market: TSE                     # 只用上市股票
+  rule: 每季第一個交易日起，用前一季最後交易日的市值取前 300 大（point-in-time）
+  candidate_list: 453 檔（2014Q1–2026Q4 各季末前 300 大的聯集，含 27 檔期間內下市股）
+  delisted: 保留到最後交易日；持有中下市以最後收盤價結算並扣賣出成本
+
+data:
+  source: TEJ Next（台灣經濟新報），學校授權，不放進 repo
+  prices: 未調整股價(日)、調整股價(日)-除權息調整，2014-01-02 至 2026-11-26
+  chips: 三大法人買賣超、融資融券、當沖（TWSE／TPEx）
+  benchmark_index: TEJ Y9997 台股報酬指數
+  adj_fix: fix_adj.py 修補「還原因子短暫變 1.0、前後因子相同」的區段（2018-12 共 15 檔；1808 在 2025）
+
+periods:
+  train_start: 2015-01-01
+  validation: [2019-01-01, 2023-12-31]   # 5 折逐年擴張 walk-forward，訓練只用 exit_date < 驗證年起始日
+  holdout: [2024-01-01, 2026-11-26]      # 尚未執行，只能跑一次
+  purge: 訓練事件的 exit_date 必須早於測試年第一天
+
+execution:
+  signal: T 日收盤後
+  fill: T+1 開盤；T+1 無成交則放棄
+  costs:
+    buy: 0.001425
+    sell: 0.004425                # 0.1425% 手續費 + 0.3% 證交稅
+  slots_K: 20                     # 等權，每檔 1/K
+
+strategies:
+  main_ml: 1B+                    # Ridge(alpha=100)，9 特徵（量價 5 + 籌碼 4），標籤 = 每筆交易淨報酬 5–95% 截尾，剔除預測最差 25%（門檻 = 訓練折預測的第 25 百分位），依分數排序
+  nonml_baseline: 1A              # 波動狀態規則 + 60MA 濾網 + 5% 移動停損，同日依低波動優先
+  passive: 被動等權前 300 大，每季初重設
+  index: Y9997 台股報酬指數（不扣成本，僅作次要對照）
+
+features_1Bplus:
+  price_vol: [ts_vol_zscore, cs_vol_pct, vol_slope_5_60, ret_20d_cs_rank, mkt_dist_ma60]
+  chips: [inst_net_20d_cs_rank, trust_net_20d_cs_rank, margin_chg_20d_cs_rank, dt_ratio_20d_cs_rank]
+
+risk_overlay:
+  definition: 只放策略報酬上的風險指標，不另加控險規則
+  metrics: [年化波動, Sortino, 日 CVaR95, 最差單月, 平均曝險, 對被動 beta]
+
+inference:
+  ic: 月均 rank IC，Newey–West 95% 信賴區間
+  sharpe_ci: Mertens（含偏態、峰態修正）95% 信賴區間
+  dsr_trials: 117                 # 全專案不重複試驗數（reports/global_trial_ledger.csv）；holdout 不新增試驗
+  cost_sweep_bps: [0, 10, 25, 50, 100, 150, 200]
+
+holdout:
+  # 必須在執行前定案，兩者擇一：
+  #   fixed          = 用 2023-12-31 以前已平倉的事件訓練一次，整段 holdout 不再更新
+  #   annual_retrain = 每年 1 月 1 日用當時已平倉的全部事件重訓（與驗證期 walk-forward 一致）
+  model_update: UNDECIDED
+  run_once: true                  # holdout_run.py 一開始就寫入鎖定檔，第二次執行會直接拒絕

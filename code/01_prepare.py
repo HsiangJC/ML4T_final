@@ -2,8 +2,9 @@
 import glob, os
 import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, '..', 'data')
-SEAL = 20240101
-os.makedirs(os.path.join(HERE, 'cache'), exist_ok=True); os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
+SEAL = int(os.environ.get('ML4T_SEAL', 20240101))        # 驗證期：2024-01-01 以後在讀檔時丟棄；只有 holdout_run.py 會改這個值
+CACHE = os.environ.get('ML4T_CACHE', os.path.join(HERE, 'cache'))
+os.makedirs(CACHE, exist_ok=True); os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
 
 def read(files, cols, date, chunks=300_000, **kw):
     out = []
@@ -22,7 +23,7 @@ raw = raw.rename(columns={'年月日': 'date', '開盤價(元)': 'raw_open', '�
 adj = adj.rename(columns={'年月日': 'date', '開盤價(元)': 'open', '最高價(元)': 'high', '最低價(元)': 'low', '收盤價(元)': 'close'})
 px = raw.merge(adj, on=['code', 'date'], how='outer', validate='1:1')
 from fix_adj import fix_adj                      # 修補 TEJ 還原因子短暫缺漏（見 fix_adj.py）
-px, _rep = fix_adj(px, os.path.join(HERE, 'results', 'adj_fix_log.csv'))
+px, _rep = fix_adj(px, os.path.join(CACHE, 'adj_fix_log.csv'))
 C = os.path.join(DATA, '300檔籌碼面')
 inst = read([C + '/institutional_daily.csv'], ['代碼', '日期', '三大法人買賣超', '投信買賣超'], '日期', dtype={'代碼': str})
 mar = read([C + '/margin_daily.csv'], ['代碼', '日期', '融資餘額', '融資限額'], '日期', dtype={'代碼': str})
@@ -30,7 +31,7 @@ dt = read([C + '/daytrade_daily_all.csv'], ['代碼', '日期', '收盤價(元)'
 dt = dt.dropna(subset=['收盤價(元)'])           # 去掉收盤價為 '-' 的異常列
 dt = dt.rename(columns={'當日沖銷交易總成交股數(千股)': 'dt_vol_k'})[['代碼', '日期', 'dt_vol_k']]
 for n, d in (('px', px), ('inst', inst), ('mar', mar), ('dt', dt)):
-    d = d.rename(columns={'代碼': 'code', '日期': 'date'}); d.to_parquet(os.path.join(HERE, 'cache', n + '.parquet'))
+    d = d.rename(columns={'代碼': 'code', '日期': 'date'}); d.to_parquet(os.path.join(CACHE, n + '.parquet'))
     print(n, d.shape, d.date.min(), d.date.max()); print(d.isna().mean().round(4).to_dict())
 print(px.mkt.value_counts().to_dict(), px.dtypes.to_dict())
 tse = px[px.mkt.isin(['TSE'])]; print('TSE stocks by year', tse.groupby(tse.date // 10000).code.nunique().to_dict())

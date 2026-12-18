@@ -6,8 +6,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 YEARS = range(2019, 2024)
 
-def setup():
-    p = core.load(); ev = core.events(p, .05, (60,))
+def setup(**kw):
+    p = core.load(**kw); ev = core.events(p, .05, (60,))
     cf, ret = p.cf, p.ret
     extra = {'ret_5d': cf.pct_change(5), 'ret_20d': cf.pct_change(20), 'ret_60d': cf.pct_change(60), 'dist_ma20': cf / cf.rolling(20).mean() - 1,
              'volume_ratio_20d': p.vol.fillna(0) / p.vol.fillna(0).shift(1).rolling(20).mean()}

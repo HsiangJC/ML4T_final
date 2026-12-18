@@ -15,6 +15,10 @@ ML 相對非 ML 的增益在驗證期不顯著；全專案試驗數 N=117 已用
 
 ## 資料夾
 
+- `setup.yaml`：事前登記的實驗設定（選股池、成本、模型、holdout 規則）
+- `research_log.md`：研究紀錄，依時間列出每個影響結果的決定
+- `code/holdout_run.py`：holdout 程式，只能執行一次；`setup.yaml` 的 `holdout.model_update` 定案前會拒絕執行
+
 - `strategy_md/`：策略文件 v01–v10（依撰寫順序，v10 = 改良版）
 - `reports/`：依指南格式產生的各版報告（`vN/期末報告_vN_驗證期.md`、圖、表）、`總覽.md`、全專案 trial ledger 與 DSR
 - `code/`：程式。`01_prepare.py` 讀資料並在讀檔當下捨棄 2024 以後；`fix_adj.py` 修補 TEJ 還原因子缺漏；`core.py` 回測引擎；`run_v1.py`…`run_v10.py` 各版實驗；`gen_md.py` 產生報告
