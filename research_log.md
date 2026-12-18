@@ -17,6 +17,7 @@
 | 2026-12-18 | Risk overlay 定義：只放策略報酬上的風險指標，不加 60MA 減碼規則（避免多一個未驗證的試驗） | 總表 Risk 列 |
 | 2026-12-18 | 寫好 `holdout_run.py`：模型更新方式可切換（fixed／annual_retrain），執行一次即上鎖；**未執行** | 待定案後執行 |
 | 2026-12-18 | Holdout 模型更新方式定案為 **fixed**：用 2023-12-31 以前已平倉事件（去重後 2216 筆）訓練一次，整段 holdout 不重訓。設定凍結於 commit `3f73f17`（holdout_run.py 執行時會把當下 commit 寫進鎖定檔，可對照） | holdout 尚未執行，需等組員明確同意 |
+| 2026-12-18 16:14 | 第一次執行 holdout_run.py 在寫鎖定檔時當掉（setup.yaml 的 `version` 被 YAML 讀成日期，json 無法寫入）。當時還沒建立 holdout cache，**沒有讀到任何 2024 以後的資料**。失敗紀錄保留在 `code/results/holdout/FAILED_ATTEMPT_1_before_data_load.json`，只修了 json 寫入（`default=str`），設定與模型完全沒動，隨即重新執行 | holdout 仍只計算一次 |
 
 ## 尚未定案
 

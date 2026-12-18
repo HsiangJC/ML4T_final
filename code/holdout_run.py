@@ -36,7 +36,7 @@ def guard():
         commit, dirty = 'unknown', True
     os.makedirs(OUT, exist_ok=True)
     json.dump(dict(started=datetime.datetime.now().isoformat(timespec='seconds'), model_update=mode, git_commit=commit,
-                   git_dirty=dirty, setup=cfg), open(LOCK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                   git_dirty=dirty, setup=cfg), open(LOCK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
     return cfg, mode
 
 
@@ -136,7 +136,7 @@ def main():
     pd.DataFrame({k: pd.Series(R[k]['ret'], index=R[k]['eq'].index if 'eq' in R[k] else None) for k in G}).to_csv(os.path.join(OUT, 'daily_returns_net.csv'))
     print('\nHeadline（holdout 2024-01-01 至 2026-11-26，只執行這一次）\n' + H.to_string())
     lock = json.load(open(LOCK, encoding='utf-8')); lock['finished'] = datetime.datetime.now().isoformat(timespec='seconds')
-    json.dump(lock, open(LOCK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(lock, open(LOCK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
 
 
 if __name__ == '__main__':

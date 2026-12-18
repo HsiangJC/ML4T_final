@@ -1,0 +1,7 @@
+{
+ "started": "2026-12-18T16:14:57",
+ "model_update": "fixed",
+ "git_commit": "022f9f5866c1ff759c4f9ac154e8e7d8aa9271df",
+ "git_dirty": false,
+ "setup": {
+  "version": "(寫入中斷：setup.yaml 的 version 被讀成日期物件，json 無法序列化；此時尚未建立 holdout cache、未讀取任何 2024 以後資料)"
