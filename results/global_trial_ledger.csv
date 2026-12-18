@@ -1,0 +1,118 @@
+version,trial,sharpe
+1Bplus-calibrate,"1A r=0.05 ma=(60,) K=10 tie=ret20",1.1689180583433223
+1Bplus-calibrate,"1A r=0.05 ma=(60,) K=10 tie=z",1.2640971814827375
+1Bplus-calibrate,"1A r=0.05 ma=(20,) K=10 tie=z",1.4198446649443
+1Bplus-calibrate,"1A r=0.05 ma=(20, 60) K=10 tie=ret20",1.4712176191155288
+1Bplus-calibrate,"1A r=0.05 ma=(20,) K=10 tie=ret20",1.3189766220623549
+1Bplus-calibrate,"1A r=0.05 ma=(60,) K=10 tie=ret60",1.5280450219120174
+1Bplus-calibrate,"1A r=0.05 ma=(20,) K=10 tie=ret60",1.5319473269944368
+1Bplus-calibrate,"1A r=0.05 ma=(20, 60) K=10 tie=ret60",1.6276352532628051
+1Bplus-calibrate,"1A r=0.05 ma=(20, 60) K=10 tie=z",1.605788582933253
+1Bplus-calibrate,"1A r=0.05 ma=(60,) K=20 tie=ret20",1.388955553289592
+1Bplus-calibrate,"1A r=0.05 ma=(60,) K=20 tie=z",1.3700670448455026
+1Bplus-calibrate,"1A r=0.05 ma=(20,) K=20 tie=ret20",1.425159354812465
+1Bplus-calibrate,"1A r=0.05 ma=(20,) K=20 tie=z",1.4400550559234246
+1Bplus-calibrate,"1A r=0.05 ma=(60,) K=20 tie=ret60",1.418749956307685
+1Bplus-calibrate,"1A r=0.05 ma=(20, 60) K=20 tie=z",1.4409250411391203
+1Bplus-calibrate,"1A r=0.05 ma=(20,) K=20 tie=ret60",1.5019771144509673
+1Bplus-calibrate,"1A r=0.05 ma=(20, 60) K=20 tie=ret20",1.4492643648647647
+1Bplus-calibrate,"1A r=0.05 ma=(20, 60) K=20 tie=ret60",1.4599399168238336
+1Bplus-calibrate,"1A r=0.08 ma=(20,) K=20 tie=z",1.2140771328838962
+1Bplus-calibrate,"1A r=0.08 ma=(20,) K=20 tie=ret20",1.238721900477053
+1Bplus-calibrate,"1A r=0.08 ma=(20,) K=20 tie=ret60",1.281261408237474
+1Bplus-calibrate,"1A r=0.08 ma=(20,) K=10 tie=z",0.8625933543152148
+1Bplus-calibrate,"1A r=0.08 ma=(60,) K=20 tie=ret60",1.31854460157119
+1Bplus-calibrate,"1A r=0.08 ma=(60,) K=20 tie=ret20",1.346496397508397
+1Bplus-calibrate,"1A r=0.08 ma=(20, 60) K=20 tie=ret20",1.3530337800724164
+1Bplus-calibrate,"1A r=0.08 ma=(20,) K=10 tie=ret60",0.9459196281930148
+1Bplus-calibrate,"1A r=0.08 ma=(20, 60) K=20 tie=ret60",1.3684201286098356
+1Bplus-calibrate,"1A r=0.08 ma=(20, 60) K=10 tie=ret60",1.1450241912300911
+1Bplus-calibrate,"1A r=0.08 ma=(60,) K=20 tie=z",1.3893772259126644
+1Bplus-calibrate,"1A r=0.08 ma=(20,) K=10 tie=ret20",1.1489824729890932
+1Bplus-calibrate,"1A r=0.1 ma=(60,) K=10 tie=z",1.054531851372994
+1Bplus-calibrate,"1A r=0.1 ma=(20,) K=10 tie=ret60",1.0564448137484812
+1Bplus-calibrate,"1A r=0.1 ma=(20,) K=20 tie=z",1.294158001668532
+1Bplus-calibrate,"1A r=0.08 ma=(20, 60) K=10 tie=z",1.3109526710174375
+1Bplus-calibrate,"1A r=0.08 ma=(20, 60) K=20 tie=z",1.5225248005064824
+1Bplus-calibrate,"1A r=0.08 ma=(60,) K=10 tie=ret60",1.245221974237278
+1Bplus-calibrate,"1A r=0.12 ma=(20,) K=10 tie=ret60",1.0286624026470206
+1Bplus-calibrate,"1A r=0.12 ma=(60,) K=20 tie=ret20",1.200538798431391
+1Bplus-calibrate,"1A r=0.1 ma=(20,) K=20 tie=ret20",1.4041995922753854
+1Bplus-calibrate,"1A r=0.12 ma=(20,) K=10 tie=ret20",0.8807274591172036
+1Bplus-calibrate,"1A r=0.15 ma=(20, 60) K=10 tie=z",1.0299077064123043
+1Bplus-calibrate,"1A r=0.12 ma=(20,) K=10 tie=z",0.9864921748602108
+1Bplus-calibrate,"1A r=0.15 ma=(20, 60) K=10 tie=ret20",1.04917172597125
+1Bplus-calibrate,"1A r=0.08 ma=(20, 60) K=10 tie=ret20",1.352140767556887
+1Bplus-calibrate,"1A r=0.1 ma=(20,) K=10 tie=ret20",1.1889946015119053
+1Bplus-calibrate,"1A r=0.12 ma=(20, 60) K=20 tie=ret20",1.2401348733963098
+1Bplus-calibrate,"1A r=0.12 ma=(20,) K=20 tie=ret20",1.265990757350564
+1Bplus-calibrate,"1A r=0.12 ma=(60,) K=10 tie=ret20",1.088941650764624
+1Bplus-calibrate,"1A r=0.1 ma=(60,) K=20 tie=ret60",1.3329599834797718
+1Bplus-calibrate,"1A r=0.15 ma=(20, 60) K=10 tie=ret60",0.8722199119199068
+1Bplus-calibrate,"1A r=0.12 ma=(20, 60) K=10 tie=ret20",0.9773045614786464
+1Bplus-calibrate,"1A r=0.1 ma=(60,) K=20 tie=ret20",1.422345675484893
+1Bplus-calibrate,"1A r=0.1 ma=(20,) K=20 tie=ret60",1.4729205888694104
+1Bplus-calibrate,"1A r=0.1 ma=(20,) K=10 tie=z",1.179604009173085
+1Bplus-calibrate,"1A r=0.15 ma=(20, 60) K=20 tie=z",1.2633003391942863
+1Bplus-calibrate,"1A r=0.15 ma=(20,) K=10 tie=ret20",1.186104851781956
+1Bplus-calibrate,"1A r=0.08 ma=(60,) K=10 tie=z",1.3567304370295714
+1Bplus-calibrate,"1A r=0.12 ma=(60,) K=20 tie=ret60",1.3199635105908714
+1Bplus-calibrate,"1A r=0.12 ma=(20, 60) K=10 tie=ret60",1.170303575575684
+1Bplus-calibrate,"1A r=0.08 ma=(60,) K=10 tie=ret20",1.3534053462048905
+1Bplus-calibrate,"1A r=0.1 ma=(20, 60) K=20 tie=z",1.4922500341938048
+1Bplus-calibrate,"1A r=0.1 ma=(60,) K=10 tie=ret20",1.3685965269481428
+1Bplus-calibrate,"1A r=0.12 ma=(20, 60) K=20 tie=z",1.1283018068837247
+1Bplus-calibrate,"1A r=0.1 ma=(60,) K=20 tie=z",1.3941124799778468
+1Bplus-calibrate,"1A r=0.12 ma=(20, 60) K=20 tie=ret60",1.3383823228564111
+1Bplus-calibrate,"1A r=0.12 ma=(20, 60) K=10 tie=z",0.858197928729092
+1Bplus-calibrate,"1A r=0.15 ma=(20, 60) K=20 tie=ret20",1.316406203486619
+1Bplus-calibrate,"1A r=0.15 ma=(20, 60) K=20 tie=ret60",1.296251586561126
+1Bplus-calibrate,"1A r=0.12 ma=(20,) K=20 tie=ret60",1.3529216389802756
+1Bplus-calibrate,"1A r=0.12 ma=(60,) K=20 tie=z",1.3327458091592614
+1Bplus-calibrate,"1A r=0.1 ma=(20, 60) K=20 tie=ret60",1.5204708497056416
+1Bplus-calibrate,"1A r=0.15 ma=(60,) K=10 tie=z",1.3166426756141
+1Bplus-calibrate,"1A r=0.15 ma=(20,) K=10 tie=z",1.1120714688209514
+1Bplus-calibrate,"1A r=0.12 ma=(60,) K=10 tie=z",1.07925642719498
+1Bplus-calibrate,"1A r=0.1 ma=(20, 60) K=10 tie=z",1.3368060930221266
+1Bplus-calibrate,"1A r=0.1 ma=(20, 60) K=10 tie=ret20",1.3884856177562854
+1Bplus-calibrate,"1A r=0.15 ma=(60,) K=20 tie=z",1.344292381067373
+1Bplus-calibrate,"1A r=0.12 ma=(20,) K=20 tie=z",1.4468338210858358
+1Bplus-calibrate,"1A r=0.1 ma=(20, 60) K=10 tie=ret60",1.3777549873934911
+1Bplus-calibrate,"1A r=0.15 ma=(20,) K=20 tie=ret60",1.3368957941268462
+1Bplus-calibrate,"1A r=0.15 ma=(60,) K=10 tie=ret20",1.3043710480959865
+1Bplus-calibrate,"1A r=0.15 ma=(20,) K=20 tie=z",1.3959369705977367
+1Bplus-calibrate,"1A r=0.15 ma=(60,) K=20 tie=ret60",1.4212223643236892
+1Bplus-calibrate,"1A r=0.1 ma=(20, 60) K=20 tie=ret20",1.6065577562968678
+1Bplus-calibrate,"1A r=0.15 ma=(60,) K=10 tie=ret60",1.3516528159916466
+1Bplus-calibrate,"1A r=0.15 ma=(20,) K=10 tie=ret60",1.3165334592801214
+1Bplus-calibrate,"1A r=0.1 ma=(60,) K=10 tie=ret60",1.5297932947369166
+1Bplus-calibrate,"1A r=0.12 ma=(60,) K=10 tie=ret60",1.4451634101352604
+1Bplus-calibrate,"1A r=0.15 ma=(20,) K=20 tie=ret20",1.4516433648455829
+1Bplus-calibrate,"1A r=0.15 ma=(60,) K=20 tie=ret20",1.468558722327315
+1Bplus-03_run,1B,1.3250127830707672
+1Bplus-03_run,1B+,1.4969368971863983
+1Bplus-03_run,1B dedup ret20,1.05
+1Bplus-03_run,1B+ dedup ret20,1.35
+1Bplus-03_run,1B nodedup score,1.24
+1Bplus-03_run,1B+ nodedup score,1.48
+1Bplus-03_run,1B nodedup ret20,1.22
+1Bplus-03_run,1B+ nodedup ret20,1.27
+1Bplus-03_run,1B+ chip lag,1.26
+1Bplus-routeB,B1 1A,1.41053408768662
+1Bplus-routeB,B1 1B,1.3654439107627567
+1Bplus-routeB,B1 1B+,1.514427504920499
+1Bplus-routeB,B1 1B+ 籌碼延後一日,1.5279097728507025
+1Bplus-routeB,B2 1A,1.334357068946996
+1Bplus-routeB,B2 1B,1.3535775634566252
+1Bplus-routeB,B2 1B+,1.5124197122634513
+1Bplus-routeB,B2 1B+ 籌碼延後一日,1.4782389389126795
+v1,ML 主模型（RF 濾網）,0.7750213775023893
+v1,非 ML（新高＋波動濾網）,0.1020710220031818
+v1,只有新高（無濾網）,-0.1465585226762676
+v2,ML 主模型（RF 排序 Top-K）,0.0663100419014754
+v2,ML＋Risk overlay,0.5878466127425218
+v3,ML 主模型（LightGBM 月頻）,0.8051003185427514
+v3,非 ML（動能＋低波規則）,1.5178015829384743
+v3,ML＋Risk overlay,0.7387933621067994
+v4,"ML 濾網（Logistic, P>0.5）",-0.1416208810566871
+v5,C：Ridge 部位縮放 1.0x/0.5x,1.1476740202542384

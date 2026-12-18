@@ -1,0 +1,6 @@
+# TEJ 授權資料不上傳
+data/
+code/cache/
+*.zip
+__pycache__/
+.DS_Store
