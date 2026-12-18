@@ -1,0 +1,20 @@
+[
+ {
+  "train_until": 20240101,
+  "n_train": 2216,
+  "threshold": -0.011525065602426571,
+  "n_test": 2299,
+  "kept": 0.6424532405393649,
+  "coef": {
+   "ts_vol_zscore": -0.000686,
+   "cs_vol_pct": -0.001115,
+   "vol_slope_5_60": 0.001171,
+   "ret_20d_cs_rank": -0.003111,
+   "mkt_dist_ma60": -0.00688,
+   "inst_net_20d_cs_rank": -0.004633,
+   "trust_net_20d_cs_rank": 0.000173,
+   "margin_chg_20d_cs_rank": -0.001169,
+   "dt_ratio_20d_cs_rank": -0.003116
+  }
+ }
+]
