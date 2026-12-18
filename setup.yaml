@@ -53,5 +53,5 @@ holdout:
   # 必須在執行前定案，兩者擇一：
   #   fixed          = 用 2023-12-31 以前已平倉的事件訓練一次，整段 holdout 不再更新
   #   annual_retrain = 每年 1 月 1 日用當時已平倉的全部事件重訓（與驗證期 walk-forward 一致）
-  model_update: UNDECIDED
+  model_update: fixed            # 2026-12-18 viola 定案：2023 年底訓練一次，整段 holdout 不更新（與 results/v10/frozen_model_1Bplus.json 同一個訓練集）
   run_once: true                  # holdout_run.py 一開始就寫入鎖定檔，第二次執行會直接拒絕
